@@ -1,0 +1,57 @@
+env: "hybrid_voltage_control"
+
+env_args:
+    "voltage_barrier_type": "l1"
+    "voltage_weight": 1.0
+    "q_weight": 0.0
+    "line_weight": null
+    "dq_dv_weight": null
+    "curtailment_weight": 1.0
+    "fairness_weight": 0.1
+    "reactive_weight": 0.05
+    "hybrid_line_weight": 0.0
+    "over_voltage_weight": 0.0
+    "over_voltage_power": 1.0
+    "history": 1
+    "pv_scale": 1.0
+    "demand_scale": 1.0
+    "state_space": ["pv", "demand", "reactive", "vm_pu", "va_degree"]
+    "v_upper": 1.05
+    "v_lower": 0.95
+    "data_path": "./environments/var_voltage_control/data/case33_3min_final"
+    "episode_limit": 480
+    "action_scale": 1.0
+    "action_bias": 0.0
+    "mode": "distributed"
+    "reset_action": False
+    "seed": 0
+
+    # Phase 1 adapts the DCC paper's 0.93/1.07 example to MAPDN's
+    # existing 0.95/1.05 voltage safety range.
+    "p_eps": 1.0e-6
+    "dcc_v_max": 1.05
+    "dcc_graph_type": "ring"
+    "dcc_edges": null
+    "dcc_dropout_prob": 0.0
+    "dcc_max_iters": 100
+    "dcc_tol": 1.0e-4
+
+    "droop_v_min": 0.95
+    "droop_v_aq": 1.0
+    "droop_v_tq": 1.0
+    "droop_v_max": 1.05
+    "droop_q_limit_ratio": 1.0
+    "droop_control_gain": 0.1
+    "watt_control_gain": 0.1
+
+    # Residual MATD3 phase-2 mode. Agent action a_i is clipped to [-1, 1],
+    # delta_vtp_i = rho_v * a_i, and V_tP_final clips DCC V_tP + delta_vtp.
+    # In delta_q_bias mode, delta_q_i = rho_q * q_physical_cap_i * a_i,
+    # q_final clips q_droop + delta_q, and p_actual is not changed directly.
+    "residual_action_mode": "delta_vtp"
+    "delta_vtp_constraint": "symmetric"
+    "rho_v": 0.01
+    "rho_q": 0.0
+    "vtp_residual_min": 1.0
+    "vtp_residual_max": 1.05
+    "residual_action_weight": 0.01

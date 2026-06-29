@@ -1,0 +1,59 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ===== Virtual environments =====
+venv/
+env/
+ENV/
+.venv/
+
+# ===== Large data (download separately, NOT committed) =====
+# MAPDN raw dataset (~10 GB) — must be downloaded from Hugging Face, see README.
+environments/var_voltage_control/data/case33_3min_final/*.csv
+environments/var_voltage_control/data/case33_3min_final/*.p
+environments/var_voltage_control/data/case141_3min_final/*.csv
+environments/var_voltage_control/data/case141_3min_final/*.p
+environments/var_voltage_control/data/case322_3min_final/*.csv
+environments/var_voltage_control/data/case322_3min_final/*.p
+voltage_control_data.zip
+traditional_control_data.zip
+*.zip
+
+# ===== Experiment outputs (regenerable) =====
+trial/
+trial_gpu/
+*.pickle
+*.out
+*.err
+*.log
+nohup.out
+analysis_outputs/
+
+# PI-GNN huge per-step time series (regenerable from checkpoints)
+pignn_timeseries.csv
+
+# ===== IDE / OS =====
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
